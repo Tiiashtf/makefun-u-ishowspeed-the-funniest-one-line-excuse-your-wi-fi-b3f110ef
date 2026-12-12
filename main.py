@@ -15,10 +15,16 @@ EXCUSE = (
 
 
 def validate(line: str) -> str:
-    """Enforce the gate: one line of UTF-8 text, 1 to 200 characters."""
+    """Enforce the gate and the brief: one spoken line, 1 to 200 characters.
+
+    The brief also rules out paragraphs, lists and links, so reject anything
+    that is not a single plain sentence the router could say out loud.
+    """
     line = " ".join(line.split())
     assert 1 <= len(line) <= 200, len(line)
     assert "\n" not in line
+    assert "http" not in line.lower() and "www." not in line.lower(), line
+    assert line.endswith("."), line
     return line
 
 
